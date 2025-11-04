@@ -1,0 +1,29 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/apache-role
+
+- name: Install Apache 
+  ansible.builtin.apt:
+    name: apache2
+    state: latest
+    update_cache: true
+
+- name: Deploy Template File # Override Default Apache Config File
+  ansible.builtin.template:
+    src: apache.conf.j2
+    dest: /etc/apache2/sites-available/000-default.conf
+    mode: '0644'
+    owner: root
+    group: root
+  notify: Restart Apache # Calling A Handler That Do Restart Task
+
+- name: Enable Site Configuration
+  ansible.builtin.command:
+    cmd: a2ensite 000-default.conf
+  notify: Restart Apache
+
+- name: Start & Enable Apache 
+  ansible.builtin.service:
+    name: apache2
+    state: started
+    enabled: true 

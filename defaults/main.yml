@@ -1,0 +1,12 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/apache-role
+
+apache_server_name: website.com
+apache_document_root: /var/www/html
+allowed_ips:
+  - 10.0.2.15
+  - 10.0.2.25
+  - 10.0.2.35
+  - 10.13.104.1 # Host IP
+  
